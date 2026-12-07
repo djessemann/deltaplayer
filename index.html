@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Deltarune">
+<meta name="theme-color" content="#000000">
+<title>Deltarune Player</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<!-- ===== Start screens ===== -->
+<main id="start" class="screen">
+  <div class="start-inner">
+    <h1 class="logo">DELTARUNE<span>player</span></h1>
+
+    <section id="s-unsupported" class="card" hidden>
+      <p>This needs <b>iOS 27</b> or newer (Safari 27). Update your iPhone, then open this page again.</p>
+    </section>
+
+    <section id="s-load" class="card" hidden>
+      <p class="lead">Load your copy of the game once. It stays on this phone.</p>
+      <label class="btn big" for="zipInput">Choose DELTARUNE zip</label>
+      <input id="zipInput" type="file" accept=".zip,application/zip" hidden>
+      <button class="link" data-open="howto">How do I make the zip?</button>
+    </section>
+
+    <section id="s-importing" class="card" hidden>
+      <p class="lead" id="impStage">Copying game files…</p>
+      <div class="bar"><i id="impBar"></i></div>
+      <p class="small" id="impText">&nbsp;</p>
+      <p class="small dim">Keep this screen open. It takes a few minutes.</p>
+    </section>
+
+    <section id="s-ready" class="card" hidden>
+      <button class="btn big" id="playBtn">▶ Play</button>
+      <div class="row">
+        <button class="btn" data-open="settings">Settings</button>
+      </div>
+    </section>
+
+    <p class="small dim foot" id="footNote">Plays your own copy. No game files are on this site.</p>
+  </div>
+</main>
+
+<!-- ===== Game screen ===== -->
+<div id="game" class="screen" hidden>
+  <div id="gameArea">
+    <canvas id="canvas" tabindex="-1"></canvas>
+    <button id="menuBtn" aria-label="Menu">☰</button>
+  </div>
+  <div id="padArea">
+    <div id="touch">
+      <div id="dpad" aria-label="Direction pad">
+        <span class="d up"></span><span class="d down"></span><span class="d left"></span><span class="d right"></span>
+      </div>
+      <div id="faces">
+        <button class="face" data-key="C" id="fC">C</button>
+        <button class="face" data-key="X" id="fX">X</button>
+        <button class="face" data-key="Z" id="fZ">Z</button>
+      </div>
+    </div>
+  </div>
+  <div id="loading"><p id="loadText">Starting…</p></div>
+</div>
+
+<!-- ===== Overlays ===== -->
+<div id="ov-menu" class="overlay" hidden>
+  <div class="panel">
+    <button class="btn" data-act="resume">Resume</button>
+    <button class="btn" data-act="tv" id="tvBtn">TV mode: off</button>
+    <button class="btn" data-act="saves-export">Export saves</button>
+    <label class="btn" for="savesInput2">Import saves</label>
+    <button class="btn" data-act="quit">Quit to start</button>
+  </div>
+</div>
+
+<div id="ov-settings" class="overlay" hidden>
+  <div class="panel">
+    <h2>Settings</h2>
+    <button class="btn" data-act="calibrate">Set FlipPad line</button>
+    <button class="btn" data-act="swap" id="swapBtn">A confirms</button>
+    <button class="btn" data-act="controls" id="ctrlBtn">Controls: auto</button>
+    <button class="btn" data-act="saves-export">Export saves</button>
+    <label class="btn" for="savesInput">Import saves</label>
+    <input id="savesInput" type="file" accept=".zip,application/zip" hidden>
+    <input id="savesInput2" type="file" accept=".zip,application/zip" hidden>
+    <button class="btn danger" data-act="remove">Remove game files</button>
+    <button class="btn" data-act="copy-log">Copy debug log</button>
+    <p class="small dim" id="storageText"></p>
+    <button class="btn" data-close>Done</button>
+  </div>
+</div>
+
+<div id="ov-howto" class="overlay" hidden>
+  <div class="panel text">
+    <h2>Make the zip</h2>
+    <ol>
+      <li>On your Mac, find the <b>DELTARUNE</b> app or folder.</li>
+      <li>Right-click it and choose <b>Compress</b>.</li>
+      <li>AirDrop the zip to your iPhone, or put it in iCloud Drive.</li>
+      <li>Here, tap <b>Choose DELTARUNE zip</b> and pick it.</li>
+    </ol>
+    <p class="small dim">The Mac app, the Steam folder or the itch.io folder all work.</p>
+    <button class="btn" data-close>OK</button>
+  </div>
+</div>
+
+<div id="ov-calibrate" class="overlay cal" hidden>
+  <div id="calShade"></div>
+  <div id="calLine"><span>drag to the top of your FlipPad</span></div>
+  <div class="cal-buttons">
+    <button class="btn" data-act="cal-reset">Reset</button>
+    <button class="btn" data-act="cal-done">Done</button>
+  </div>
+</div>
+
+<div id="toast" hidden></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

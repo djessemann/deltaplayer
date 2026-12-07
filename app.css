@@ -1,0 +1,123 @@
+:root {
+  --cover: 0.44;            /* share of the screen height the FlipPad covers (set by the user) */
+  --fg: #fff;
+  --dim: #8a8a8a;
+  --line: #fff;
+  --accent: #ffd400;
+  --font: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; height: 100%; background: #000; color: var(--fg);
+  font: 15px/1.4 var(--font); overflow: hidden;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  touch-action: manipulation;
+  overscroll-behavior: none;
+}
+[hidden] { display: none !important; }
+button, label.btn { font: inherit; color: inherit; }
+
+/* ---------- Start screens ---------- */
+.screen { position: fixed; inset: 0; }
+#start { display: flex; align-items: center; justify-content: center; padding: calc(16px + var(--safe-top)) 16px calc(16px + var(--safe-bottom)); overflow-y: auto; }
+.start-inner { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 20px; }
+.logo { margin: 0; font-size: 26px; letter-spacing: 4px; font-weight: 700; display: flex; flex-direction: column; align-items: center; }
+.logo span { font-size: 12px; letter-spacing: 6px; color: var(--dim); font-weight: 400; margin-top: 4px; }
+.card { border: 1px solid var(--line); padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+.lead { margin: 0; }
+.small { font-size: 12px; margin: 0; }
+.dim { color: var(--dim); }
+.foot { text-align: center; }
+.row { display: flex; gap: 10px; }
+.row > * { flex: 1; }
+
+.btn {
+  display: block; width: 100%; text-align: center; cursor: pointer;
+  background: #000; border: 1px solid var(--line); padding: 12px 14px; border-radius: 0;
+}
+.btn:active { background: #fff; color: #000; }
+.btn.big { font-size: 20px; padding: 18px; letter-spacing: 2px; }
+.btn.danger { border-color: #ff4d4d; color: #ff4d4d; }
+.link { background: none; border: 0; color: var(--dim); text-decoration: underline; padding: 4px; cursor: pointer; }
+
+.bar { height: 14px; border: 1px solid var(--line); }
+.bar i { display: block; height: 100%; width: 0; background: var(--fg); }
+
+/* ---------- Game screen ---------- */
+#game { background: #000; }
+#gameArea {
+  position: absolute; left: 0; right: 0; top: 0;
+  height: calc(100% * (1 - var(--cover)));
+  padding-top: var(--safe-top);
+  display: flex; align-items: center; justify-content: center;
+}
+#canvas {
+  display: block; background: #000;
+  image-rendering: pixelated; image-rendering: crisp-edges;
+  outline: none;
+}
+#menuBtn {
+  position: absolute; right: 6px; top: calc(var(--safe-top) + 4px);
+  width: 40px; height: 40px; background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.5);
+  font-size: 18px; line-height: 1; padding: 0; cursor: pointer; z-index: 3;
+}
+#padArea {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  height: calc(100% * var(--cover));
+  border-top: 1px solid #222;
+}
+
+/* Touch controls (hidden when a controller is in use) */
+#touch { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 22px calc(var(--safe-bottom) + 10px); }
+#dpad { position: relative; width: 156px; height: 156px; touch-action: none; }
+#dpad .d { position: absolute; border: 1px solid var(--line); background: #000; }
+#dpad .up, #dpad .down { left: 52px; width: 52px; height: 52px; }
+#dpad .up { top: 0; } #dpad .down { bottom: 0; }
+#dpad .left, #dpad .right { top: 52px; width: 52px; height: 52px; }
+#dpad .left { left: 0; } #dpad .right { right: 0; }
+#dpad .d.on { background: #fff; }
+#faces { position: relative; width: 170px; height: 170px; touch-action: none; }
+.face {
+  position: absolute; width: 64px; height: 64px; border-radius: 50%;
+  background: #000; border: 1px solid var(--line); font-size: 18px; padding: 0; cursor: pointer;
+}
+.face.on { background: #fff; color: #000; }
+#fZ { right: 0; top: 54px; }
+#fX { left: 52px; bottom: 0; }
+#fC { left: 52px; top: 0; }
+
+/* Controller in use: the FlipPad sits over the bottom area, keep it dark */
+body.pad #touch { display: none; }
+body.pad #padArea { border-top-color: transparent; }
+
+/* TV mode: only the game, centred on the whole screen, nothing else */
+body.tv #gameArea { height: 100%; padding-top: 0; }
+body.tv #padArea, body.tv #menuBtn { display: none; }
+
+#loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: #000; z-index: 5; }
+#loading p { margin: 0; color: var(--dim); }
+
+/* ---------- Overlays ---------- */
+.overlay { position: fixed; inset: 0; z-index: 20; background: rgba(0,0,0,.82); display: flex; align-items: flex-start; justify-content: center; padding: calc(var(--safe-top) + 16px) 16px 16px; overflow-y: auto; }
+.panel { width: 100%; max-width: 380px; background: #000; border: 1px solid var(--line); padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.panel h2 { margin: 0 0 4px; font-size: 16px; letter-spacing: 2px; }
+.panel.text ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+/* The in-game menu has to fit above the FlipPad */
+#ov-menu { align-items: center; height: calc(100% * (1 - var(--cover))); bottom: auto; background: rgba(0,0,0,.7); }
+body.tv #ov-menu { height: 100%; }
+#ov-menu .panel { gap: 8px; padding: 12px; }
+#ov-menu .btn { padding: 9px 12px; }
+
+/* Calibration */
+.cal { background: #000; padding: 0; display: block; }
+#calShade { position: absolute; left: 0; right: 0; bottom: 0; height: calc(100% * var(--cover)); background: repeating-linear-gradient(45deg, #111 0 10px, #000 10px 20px); }
+#calLine { position: absolute; left: 0; right: 0; bottom: calc(100% * var(--cover)); height: 0; border-top: 2px solid var(--accent); touch-action: none; }
+#calLine::before { content: ""; position: absolute; left: 0; right: 0; top: -28px; height: 56px; }
+#calLine span { position: absolute; left: 50%; transform: translate(-50%, -34px); white-space: nowrap; color: var(--accent); font-size: 13px; pointer-events: none; }
+.cal-buttons { position: absolute; left: 16px; right: 16px; top: calc(var(--safe-top) + 16px); display: flex; gap: 10px; }
+.cal-buttons .btn { flex: 1; }
+
+#toast { position: fixed; left: 50%; top: calc(var(--safe-top) + 12px); transform: translateX(-50%); z-index: 40; background: #000; border: 1px solid var(--line); padding: 8px 12px; font-size: 13px; max-width: 90vw; }
